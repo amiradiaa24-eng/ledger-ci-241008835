@@ -49,11 +49,11 @@ for filepath in "${csv_files[@]}"; do
 done
 
 echo "# Payment Ledger Audit Report"
-echo "-Maintainer ID: $maintainer_id"
-echo "-Total Transactions: $total_transactions"
-echo "-Approved Volume: \$$approved_volume"
-echo "-Flagged or Declined: $flagged_or_declined"
-echo "-High-Value Transactions (>$high_value_limit): $high_value_transactions"
+echo "- Maintainer ID: $maintainer_id"
+echo "- Total Transactions: $total_transactions"
+echo "- Approved Volume: \$$approved_volume"
+echo "- Flagged or Declined: $flagged_or_declined"
+echo "- High-Value Transactions (>$high_value_limit): $high_value_transactions"
 echo
 echo "## Breakdown by Category"
 
@@ -68,6 +68,6 @@ while IFS= read -r category; do
         status="CLEAR"
     fi
 
-    echo "-$category: $transactions transactions (\$$approved approved, $issues issues) [$status]"
+    echo "- $category: $transactions transactions (\$$approved approved, $issues issues) [$status]"
 done < <(printf '%s\n' "${!category_transactions[@]}" | sort)
 
