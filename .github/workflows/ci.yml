@@ -1,9 +1,11 @@
+
 name: Payment Ledger CI
 
 on:
   push:
     branches:
       - main
+      - feature/test-ci-gate
   pull_request:
     branches:
       - main
@@ -35,3 +37,4 @@ jobs:
           name: payment-ledger-report
           path: payment-ledger-report.md
           if-no-files-found: error
+
