@@ -71,4 +71,3 @@ while IFS= read -r category; do
     echo "-$category: $transactions transactions (\$$approved approved, $issues issues) [$status]"
 done < <(printf '%s\n' "${!category_transactions[@]}" | sort)
 
-CARD_NUMBER=4111-2222-3333-4444
