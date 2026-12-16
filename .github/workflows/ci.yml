@@ -1,9 +1,11 @@
+
 name: Payment Ledger CI
 
 on:
   push:
     branches:
       - main
+      - feature/test-ci-gate
   pull_request:
     branches:
       - main
@@ -15,5 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Register CI gate
-        run: echo "CI gate registered!"
+      - name: Run Payment Ledger Quality Gate
+        run: |
+          chmod +x scripts/generate_ledger.sh scripts/check_ledger.sh
+          ./scripts/check_ledger.sh
