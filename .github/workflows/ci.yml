@@ -13,6 +13,7 @@ on:
 jobs:
   ledger-ci-gate:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -21,3 +22,19 @@ jobs:
         run: |
           chmod +x scripts/generate_ledger.sh scripts/check_ledger.sh
           ./scripts/check_ledger.sh
+
+      - name: Generate Payment Ledger Report
+        run: |
+          ./scripts/generate_ledger.sh > payment-ledger-report.md
+
+      - name: Publish Report to Job Summary
+        run: |
+          cat payment-ledger-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Payment Ledger Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-ledger-report
+          path: payment-ledger-report.md
+          if-no-files-found: error
+
